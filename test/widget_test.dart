@@ -19,6 +19,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Бездротові навушники'), findsOneWidget);
     expect(find.text('Настільна лампа'), findsOneWidget);
+    await tester.tap(find.byTooltip('Додати в кошик').first);
+    await tester.pumpAndSettle();
+    expect(find.text('У кошику: 1'), findsOneWidget);
 
     await tester.tap(
       find.descendant(

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_widgets_romanyuk/utils/constants.dart';
+import 'package:flutter_widgets_romanyuk/widgets/animated_counter.dart';
 import 'package:flutter_widgets_romanyuk/widgets/custom_button.dart';
+import 'package:flutter_widgets_romanyuk/widgets/product_card.dart';
 import 'package:flutter_widgets_romanyuk/widgets/profile_widget.dart';
 
 class ShowcaseScreen extends StatefulWidget {
@@ -13,6 +15,7 @@ class ShowcaseScreen extends StatefulWidget {
 class _ShowcaseScreenState extends State<ShowcaseScreen> {
   bool _isCompact = false;
   bool _isLoading = false;
+  bool _isProductLoading = false;
   CustomButtonStyle _buttonStyle = CustomButtonStyle.primary;
 
   @override
@@ -80,6 +83,28 @@ class _ShowcaseScreenState extends State<ShowcaseScreen> {
             isLoading: _isLoading,
             onPressed: () => _showMessage('Кнопка працює'),
           ),
+        ),
+        const Divider(height: 32),
+        Text('Анімований лічильник', style: theme.textTheme.titleLarge),
+        const SizedBox(height: 8),
+        const AnimatedCounter(
+          initialValue: 2,
+          maxValue: 5,
+          animationDuration: Duration(milliseconds: 350),
+        ),
+        const SizedBox(height: 24),
+        Text('Картка товару', style: theme.textTheme.titleLarge),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Показати shimmer-завантаження'),
+          value: _isProductLoading,
+          onChanged: (value) => setState(() => _isProductLoading = value),
+        ),
+        ProductCard(
+          product: AppConstants.sampleProducts.first,
+          isLoading: _isProductLoading,
+          onFavoriteToggle: () => _showMessage('Стан обраного змінено'),
+          onAddToCart: () => _showMessage('Товар додано в кошик'),
         ),
       ],
     );
