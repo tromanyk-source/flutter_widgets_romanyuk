@@ -13,6 +13,7 @@ flowchart TD
   Pages --> Showcase[ShowcaseScreen]
   Products --> Card[ProductCard]
   Showcase --> Card
+  Card --> Image[ProductImage]
   Scope --> State[AppState]
   State -. сповіщення про зміни .-> Scope
   Profile --> State
@@ -37,7 +38,7 @@ WidgetsLabApp
             ├── IndexedStack
             │   ├── HomeOverview
             │   ├── ProfileScreen -> ProfileWidget
-            │   ├── ProductsScreen -> ProductCard
+            │   ├── ProductsScreen -> ProductCard -> ProductImage
             │   └── ShowcaseScreen -> ProfileWidget, ProductCard, CustomButton,
             │                         AnimatedCounter
             └── NavigationBar
@@ -73,4 +74,6 @@ sequenceDiagram
 
 Товари й користувач на цьому етапі беруться з `AppConstants`. Стан зникає після
 завершення застосунку; підключення сервера або збереження на пристрої не входить
-до поточного етапу.
+до поточного етапу. `ProductImage` показує локальний файл з `assets/images/`,
+якщо він заданий у товарі; для демонстраційних товарів без файлу використовується
+векторна ілюстрація.

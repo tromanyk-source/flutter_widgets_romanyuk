@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_widgets_romanyuk/models/product.dart';
+import 'package:flutter_widgets_romanyuk/widgets/product_image.dart';
 
 class ProductCard extends StatefulWidget {
   const ProductCard({
@@ -38,42 +39,47 @@ class _ProductCardState extends State<ProductCard> {
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  GestureDetector(
-                    key: const Key('product-image-tap-area'),
-                    onTap: () {
-                      setState(() {
-                        _isImageZoomed = !_isImageZoomed;
-                      });
-                    },
-                    child: ClipRect(
-                      child: AnimatedScale(
-                        scale: _isImageZoomed ? 1.12 : 1,
-                        duration: const Duration(milliseconds: 220),
-                        curve: Curves.easeOut,
-                        child: SizedBox(
-                          height: 170,
-                          child: _buildImage(context),
+                  Padding(
+                    padding: const EdgeInsets.all(10),
+                    child: GestureDetector(
+                      key: const Key('product-image-tap-area'),
+                      onTap: () {
+                        setState(() {
+                          _isImageZoomed = !_isImageZoomed;
+                        });
+                      },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(18),
+                        child: AnimatedScale(
+                          scale: _isImageZoomed ? 1.12 : 1,
+                          duration: const Duration(milliseconds: 220),
+                          curve: Curves.easeOut,
+                          child: SizedBox(
+                            height: 180,
+                            child: ProductImage(product: widget.product),
+                          ),
                         ),
                       ),
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                    padding: const EdgeInsets.fromLTRB(16, 2, 12, 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           widget.product.name,
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.titleMedium,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w600),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           widget.product.description,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.bodyMedium,
+                          style: Theme.of(context).textTheme.bodySmall,
                         ),
                         const SizedBox(height: 8),
                         Row(
@@ -81,7 +87,13 @@ class _ProductCardState extends State<ProductCard> {
                             Expanded(
                               child: Text(
                                 '\$${widget.product.price.toStringAsFixed(2)}',
-                                style: Theme.of(context).textTheme.titleMedium,
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .primary,
+                                    ),
                               ),
                             ),
                             _TapScaleButton(
@@ -92,7 +104,7 @@ class _ProductCardState extends State<ProductCard> {
                                   ? Icons.favorite
                                   : Icons.favorite_border,
                               color: _isFavorite
-                                  ? Theme.of(context).colorScheme.error
+                                  ? Theme.of(context).colorScheme.tertiary
                                   : null,
                               onPressed: _toggleFavorite,
                             ),
@@ -108,33 +120,6 @@ class _ProductCardState extends State<ProductCard> {
                   ),
                 ],
               ),
-      ),
-    );
-  }
-
-  Widget _buildImage(BuildContext context) {
-    final imageUrl = widget.product.imageUrl;
-    if (imageUrl != null && imageUrl.isNotEmpty) {
-      return Image.network(
-        imageUrl,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) =>
-            _imagePlaceholder(context),
-      );
-    }
-    return _imagePlaceholder(context);
-  }
-
-  Widget _imagePlaceholder(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return ColoredBox(
-      color: colors.surfaceContainerHighest,
-      child: Center(
-        child: Icon(
-          Icons.image_outlined,
-          size: 48,
-          color: colors.onSurfaceVariant,
-        ),
       ),
     );
   }
@@ -252,7 +237,7 @@ class _ProductCardShimmerState extends State<_ProductCardShimmer>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Container(height: 170, color: colors.surfaceContainerHighest),
+                Container(height: 180, color: colors.surfaceContainerHighest),
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(

@@ -26,105 +26,114 @@ class _ShowcaseScreenState extends State<ShowcaseScreen> {
     final product = AppConstants.sampleProducts.first;
     final user = appState.currentUser ?? AppConstants.sampleUser;
 
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        Text('Бібліотека компонентів', style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 8),
-        Text(
-          'Змінюй параметри та дивись, як вони впливають на віджети.',
-          style: theme.textTheme.bodyMedium,
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1120),
+        child: ListView(
+          padding: const EdgeInsets.all(24),
+          children: [
+            Text(
+              'Бібліотека компонентів',
+              style: theme.textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Змінюй параметри та дивись, як вони впливають на віджети.',
+              style: theme.textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Обране: ${appState.favoriteProducts.length} · '
+              'Кошик: ${appState.cartItemsCount}',
+              key: const Key('shared-state-summary'),
+              style: theme.textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 20),
+            Text('Профіль', style: theme.textTheme.titleLarge),
+            const SizedBox(height: 8),
+            ProfileWidget(
+              user: user,
+              isCompact: _isCompact,
+              onEditPressed: () =>
+                  _showMessage('Натиснуто редагування профілю'),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Компактний вигляд'),
+              value: _isCompact,
+              onChanged: (value) => setState(() => _isCompact = value),
+            ),
+            const Divider(height: 32),
+            Text('Власна кнопка', style: theme.textTheme.titleLarge),
+            const SizedBox(height: 8),
+            DropdownButtonFormField<CustomButtonStyle>(
+              initialValue: _buttonStyle,
+              decoration: const InputDecoration(
+                labelText: 'Стиль кнопки',
+                border: OutlineInputBorder(),
+              ),
+              items: CustomButtonStyle.values
+                  .map(
+                    (style) => DropdownMenuItem(
+                      value: style,
+                      child: Text(_styleLabel(style)),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (style) {
+                if (style != null) {
+                  setState(() => _buttonStyle = style);
+                }
+              },
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Показати завантаження'),
+              value: _isLoading,
+              onChanged: (value) => setState(() => _isLoading = value),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: CustomButton(
+                text: 'Продовжити',
+                style: _buttonStyle,
+                icon: const Icon(Icons.arrow_forward),
+                isLoading: _isLoading,
+                onPressed: () => _showMessage('Кнопка працює'),
+              ),
+            ),
+            const Divider(height: 32),
+            Text('Анімований лічильник', style: theme.textTheme.titleLarge),
+            const SizedBox(height: 8),
+            const AnimatedCounter(
+              initialValue: 2,
+              maxValue: 5,
+              animationDuration: Duration(milliseconds: 350),
+            ),
+            const SizedBox(height: 24),
+            Text('Картка товару', style: theme.textTheme.titleLarge),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Показати shimmer-завантаження'),
+              value: _isProductLoading,
+              onChanged: (value) => setState(() => _isProductLoading = value),
+            ),
+            ProductCard(
+              product: product,
+              isFavorite: appState.isFavorite(product),
+              isLoading: _isProductLoading,
+              onFavoriteToggle: () {
+                appState.toggleFavorite(product);
+                _showMessage('Стан обраного змінено');
+              },
+              onAddToCart: () {
+                appState.addToCart(product);
+                _showMessage('Товар додано в кошик');
+              },
+            ),
+          ],
         ),
-        const SizedBox(height: 8),
-        Text(
-          'Обране: ${appState.favoriteProducts.length} · '
-          'Кошик: ${appState.cartItemsCount}',
-          key: const Key('shared-state-summary'),
-          style: theme.textTheme.bodyMedium,
-        ),
-        const SizedBox(height: 20),
-        Text('Профіль', style: theme.textTheme.titleLarge),
-        const SizedBox(height: 8),
-        ProfileWidget(
-          user: user,
-          isCompact: _isCompact,
-          onEditPressed: () => _showMessage('Натиснуто редагування профілю'),
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Компактний вигляд'),
-          value: _isCompact,
-          onChanged: (value) => setState(() => _isCompact = value),
-        ),
-        const Divider(height: 32),
-        Text('Власна кнопка', style: theme.textTheme.titleLarge),
-        const SizedBox(height: 8),
-        DropdownButtonFormField<CustomButtonStyle>(
-          initialValue: _buttonStyle,
-          decoration: const InputDecoration(
-            labelText: 'Стиль кнопки',
-            border: OutlineInputBorder(),
-          ),
-          items: CustomButtonStyle.values
-              .map(
-                (style) => DropdownMenuItem(
-                  value: style,
-                  child: Text(_styleLabel(style)),
-                ),
-              )
-              .toList(),
-          onChanged: (style) {
-            if (style != null) {
-              setState(() => _buttonStyle = style);
-            }
-          },
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Показати завантаження'),
-          value: _isLoading,
-          onChanged: (value) => setState(() => _isLoading = value),
-        ),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: CustomButton(
-            text: 'Продовжити',
-            style: _buttonStyle,
-            icon: const Icon(Icons.arrow_forward),
-            isLoading: _isLoading,
-            onPressed: () => _showMessage('Кнопка працює'),
-          ),
-        ),
-        const Divider(height: 32),
-        Text('Анімований лічильник', style: theme.textTheme.titleLarge),
-        const SizedBox(height: 8),
-        const AnimatedCounter(
-          initialValue: 2,
-          maxValue: 5,
-          animationDuration: Duration(milliseconds: 350),
-        ),
-        const SizedBox(height: 24),
-        Text('Картка товару', style: theme.textTheme.titleLarge),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Показати shimmer-завантаження'),
-          value: _isProductLoading,
-          onChanged: (value) => setState(() => _isProductLoading = value),
-        ),
-        ProductCard(
-          product: product,
-          isFavorite: appState.isFavorite(product),
-          isLoading: _isProductLoading,
-          onFavoriteToggle: () {
-            appState.toggleFavorite(product);
-            _showMessage('Стан обраного змінено');
-          },
-          onAddToCart: () {
-            appState.addToCart(product);
-            _showMessage('Товар додано в кошик');
-          },
-        ),
-      ],
+      ),
     );
   }
 

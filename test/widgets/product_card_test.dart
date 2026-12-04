@@ -62,6 +62,8 @@ void main() {
   testWidgets('tapping the image zooms it', (tester) async {
     await tester.pumpWidget(_app(const ProductCard(product: _product)));
 
+    expect(find.byKey(const Key('product-artwork-P001')), findsOneWidget);
+
     await tester.tap(find.byKey(const Key('product-image-tap-area')));
     await tester.pumpAndSettle();
 
