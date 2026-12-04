@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_widgets_romanyuk/main.dart';
 
 void main() {
-  testWidgets('shows the home page and navigates to profile and products', (
+  testWidgets('navigates between home, profile, products, and showcase', (
     tester,
   ) async {
     await tester.pumpWidget(const WidgetsLabApp());
@@ -19,5 +19,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Бездротові навушники'), findsOneWidget);
     expect(find.text('Настільна лампа'), findsOneWidget);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.byIcon(Icons.widgets_outlined),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Бібліотека компонентів'), findsOneWidget);
+    expect(find.text('Компактний вигляд'), findsOneWidget);
   });
 }

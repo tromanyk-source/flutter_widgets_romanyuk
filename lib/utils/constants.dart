@@ -3,7 +3,7 @@ import 'package:flutter_widgets_romanyuk/models/user.dart';
 
 class AppConstants {
   static const appName = 'Flutter Widgets Lab';
-  static const navigationTitles = ['Головна', 'Профіль', 'Товари'];
+  static const navigationTitles = ['Головна', 'Профіль', 'Товари', 'Віджети'];
 
   static const sampleUser = User(
     id: 'U001',

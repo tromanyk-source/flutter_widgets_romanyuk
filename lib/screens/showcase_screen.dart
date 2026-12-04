@@ -1,0 +1,100 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_widgets_romanyuk/utils/constants.dart';
+import 'package:flutter_widgets_romanyuk/widgets/custom_button.dart';
+import 'package:flutter_widgets_romanyuk/widgets/profile_widget.dart';
+
+class ShowcaseScreen extends StatefulWidget {
+  const ShowcaseScreen({super.key});
+
+  @override
+  State<ShowcaseScreen> createState() => _ShowcaseScreenState();
+}
+
+class _ShowcaseScreenState extends State<ShowcaseScreen> {
+  bool _isCompact = false;
+  bool _isLoading = false;
+  CustomButtonStyle _buttonStyle = CustomButtonStyle.primary;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        Text('Бібліотека компонентів', style: theme.textTheme.headlineSmall),
+        const SizedBox(height: 8),
+        Text(
+          'Змінюй параметри та дивись, як вони впливають на віджети.',
+          style: theme.textTheme.bodyMedium,
+        ),
+        const SizedBox(height: 20),
+        Text('Профіль', style: theme.textTheme.titleLarge),
+        const SizedBox(height: 8),
+        ProfileWidget(
+          user: AppConstants.sampleUser,
+          isCompact: _isCompact,
+          onEditPressed: () => _showMessage('Натиснуто редагування профілю'),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Компактний вигляд'),
+          value: _isCompact,
+          onChanged: (value) => setState(() => _isCompact = value),
+        ),
+        const Divider(height: 32),
+        Text('Власна кнопка', style: theme.textTheme.titleLarge),
+        const SizedBox(height: 8),
+        DropdownButtonFormField<CustomButtonStyle>(
+          initialValue: _buttonStyle,
+          decoration: const InputDecoration(
+            labelText: 'Стиль кнопки',
+            border: OutlineInputBorder(),
+          ),
+          items: CustomButtonStyle.values
+              .map(
+                (style) => DropdownMenuItem(
+                  value: style,
+                  child: Text(_styleLabel(style)),
+                ),
+              )
+              .toList(),
+          onChanged: (style) {
+            if (style != null) {
+              setState(() => _buttonStyle = style);
+            }
+          },
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Показати завантаження'),
+          value: _isLoading,
+          onChanged: (value) => setState(() => _isLoading = value),
+        ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: CustomButton(
+            text: 'Продовжити',
+            style: _buttonStyle,
+            icon: const Icon(Icons.arrow_forward),
+            isLoading: _isLoading,
+            onPressed: () => _showMessage('Кнопка працює'),
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  String _styleLabel(CustomButtonStyle style) => switch (style) {
+    CustomButtonStyle.primary => 'Основний',
+    CustomButtonStyle.secondary => 'Другорядний',
+    CustomButtonStyle.danger => 'Небезпечна дія',
+    CustomButtonStyle.outline => 'Контурний',
+  };
+}

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_widgets_romanyuk/screens/products_screen.dart';
 import 'package:flutter_widgets_romanyuk/screens/profile_screen.dart';
+import 'package:flutter_widgets_romanyuk/screens/showcase_screen.dart';
 import 'package:flutter_widgets_romanyuk/utils/constants.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -17,6 +18,7 @@ class _HomeScreenState extends State<HomeScreen> {
     const _HomeOverview(),
     const ProfileScreen(),
     const ProductsScreen(),
+    const ShowcaseScreen(),
   ];
 
   @override
@@ -48,6 +50,11 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.shopping_bag_outlined),
             selectedIcon: Icon(Icons.shopping_bag),
             label: 'Товари',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.widgets_outlined),
+            selectedIcon: Icon(Icons.widgets),
+            label: 'Віджети',
           ),
         ],
       ),
