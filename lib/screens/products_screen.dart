@@ -1,20 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_widgets_romanyuk/utils/constants.dart';
+import 'package:flutter_widgets_romanyuk/utils/app_state_scope.dart';
 import 'package:flutter_widgets_romanyuk/widgets/product_card.dart';
 
-class ProductsScreen extends StatefulWidget {
+class ProductsScreen extends StatelessWidget {
   const ProductsScreen({super.key});
 
   @override
-  State<ProductsScreen> createState() => _ProductsScreenState();
-}
-
-class _ProductsScreenState extends State<ProductsScreen> {
-  int _cartItemCount = 0;
-  int _favoriteChanges = 0;
-
-  @override
   Widget build(BuildContext context) {
+    final appState = AppStateScope.of(context);
     return ListView.separated(
       padding: const EdgeInsets.all(16),
       itemCount: AppConstants.sampleProducts.length + 1,
@@ -27,22 +21,16 @@ class _ProductsScreenState extends State<ProductsScreen> {
         final product = AppConstants.sampleProducts[index - 1];
         return ProductCard(
           product: product,
-          onFavoriteToggle: () {
-            setState(() {
-              _favoriteChanges++;
-            });
-          },
-          onAddToCart: () {
-            setState(() {
-              _cartItemCount++;
-            });
-          },
+          isFavorite: appState.isFavorite(product),
+          onFavoriteToggle: () => appState.toggleFavorite(product),
+          onAddToCart: () => appState.addToCart(product),
         );
       },
     );
   }
 
   Widget _buildSummary(BuildContext context) {
+    final appState = AppStateScope.of(context);
     final theme = Theme.of(context);
     return Card(
       child: Padding(
@@ -52,11 +40,11 @@ class _ProductsScreenState extends State<ProductsScreen> {
           runSpacing: 8,
           children: [
             Text(
-              'У кошику: $_cartItemCount',
+              'У кошику: ${appState.cartItemsCount}',
               style: theme.textTheme.titleMedium,
             ),
             Text(
-              'Змін в обраному: $_favoriteChanges',
+              'В обраному: ${appState.favoriteProducts.length}',
               style: theme.textTheme.titleMedium,
             ),
           ],

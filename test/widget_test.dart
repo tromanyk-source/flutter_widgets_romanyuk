@@ -33,4 +33,33 @@ void main() {
     expect(find.text('Бібліотека компонентів'), findsOneWidget);
     expect(find.text('Компактний вигляд'), findsOneWidget);
   });
+
+  testWidgets(
+    'shares favorites and cart state between product and showcase screens',
+    (tester) async {
+      await tester.pumpWidget(const WidgetsLabApp());
+
+      await tester.tap(find.byIcon(Icons.shopping_bag_outlined));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Додати до обраного').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Додати в кошик').first);
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.byIcon(Icons.widgets_outlined),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Обране: 1 · Кошик: 1'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.shopping_bag_outlined));
+      await tester.pumpAndSettle();
+      expect(find.text('У кошику: 1'), findsOneWidget);
+      expect(find.text('В обраному: 1'), findsOneWidget);
+      expect(find.byTooltip('Прибрати з обраного'), findsOneWidget);
+    },
+  );
 }

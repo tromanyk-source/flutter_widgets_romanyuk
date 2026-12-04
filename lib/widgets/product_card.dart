@@ -5,12 +5,14 @@ class ProductCard extends StatefulWidget {
   const ProductCard({
     super.key,
     required this.product,
+    this.isFavorite,
     this.onFavoriteToggle,
     this.onAddToCart,
     this.isLoading = false,
   });
 
   final Product product;
+  final bool? isFavorite;
   final VoidCallback? onFavoriteToggle;
   final VoidCallback? onAddToCart;
   final bool isLoading;
@@ -20,8 +22,10 @@ class ProductCard extends StatefulWidget {
 }
 
 class _ProductCardState extends State<ProductCard> {
-  bool _isFavorite = false;
+  bool _localIsFavorite = false;
   bool _isImageZoomed = false;
+
+  bool get _isFavorite => widget.isFavorite ?? _localIsFavorite;
 
   @override
   Widget build(BuildContext context) {
@@ -142,9 +146,9 @@ class _ProductCardState extends State<ProductCard> {
   }
 
   void _toggleFavorite() {
-    setState(() {
-      _isFavorite = !_isFavorite;
-    });
+    if (widget.isFavorite == null) {
+      setState(() => _localIsFavorite = !_localIsFavorite);
+    }
     widget.onFavoriteToggle?.call();
   }
 }

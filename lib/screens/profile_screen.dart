@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_widgets_romanyuk/utils/constants.dart';
+import 'package:flutter_widgets_romanyuk/utils/app_state_scope.dart';
 import 'package:flutter_widgets_romanyuk/widgets/profile_widget.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -8,6 +9,8 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final user =
+        AppStateScope.of(context).currentUser ?? AppConstants.sampleUser;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -21,7 +24,7 @@ class ProfileScreen extends StatelessWidget {
                   Text('Мій профіль', style: theme.textTheme.headlineSmall),
                   const SizedBox(height: 16),
                   ProfileWidget(
-                    user: AppConstants.sampleUser,
+                    user: user,
                     isCompact: constraints.maxWidth < 480,
                     onEditPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(

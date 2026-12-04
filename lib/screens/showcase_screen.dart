@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_widgets_romanyuk/utils/constants.dart';
+import 'package:flutter_widgets_romanyuk/utils/app_state_scope.dart';
 import 'package:flutter_widgets_romanyuk/widgets/animated_counter.dart';
 import 'package:flutter_widgets_romanyuk/widgets/custom_button.dart';
 import 'package:flutter_widgets_romanyuk/widgets/product_card.dart';
@@ -21,6 +22,9 @@ class _ShowcaseScreenState extends State<ShowcaseScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final appState = AppStateScope.of(context);
+    final product = AppConstants.sampleProducts.first;
+    final user = appState.currentUser ?? AppConstants.sampleUser;
 
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -31,11 +35,18 @@ class _ShowcaseScreenState extends State<ShowcaseScreen> {
           'Змінюй параметри та дивись, як вони впливають на віджети.',
           style: theme.textTheme.bodyMedium,
         ),
+        const SizedBox(height: 8),
+        Text(
+          'Обране: ${appState.favoriteProducts.length} · '
+          'Кошик: ${appState.cartItemsCount}',
+          key: const Key('shared-state-summary'),
+          style: theme.textTheme.bodyMedium,
+        ),
         const SizedBox(height: 20),
         Text('Профіль', style: theme.textTheme.titleLarge),
         const SizedBox(height: 8),
         ProfileWidget(
-          user: AppConstants.sampleUser,
+          user: user,
           isCompact: _isCompact,
           onEditPressed: () => _showMessage('Натиснуто редагування профілю'),
         ),
@@ -101,10 +112,17 @@ class _ShowcaseScreenState extends State<ShowcaseScreen> {
           onChanged: (value) => setState(() => _isProductLoading = value),
         ),
         ProductCard(
-          product: AppConstants.sampleProducts.first,
+          product: product,
+          isFavorite: appState.isFavorite(product),
           isLoading: _isProductLoading,
-          onFavoriteToggle: () => _showMessage('Стан обраного змінено'),
-          onAddToCart: () => _showMessage('Товар додано в кошик'),
+          onFavoriteToggle: () {
+            appState.toggleFavorite(product);
+            _showMessage('Стан обраного змінено');
+          },
+          onAddToCart: () {
+            appState.addToCart(product);
+            _showMessage('Товар додано в кошик');
+          },
         ),
       ],
     );
