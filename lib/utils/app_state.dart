@@ -3,13 +3,12 @@ import 'package:flutter_widgets_romanyuk/models/product.dart';
 import 'package:flutter_widgets_romanyuk/models/user.dart';
 
 class AppState extends ChangeNotifier {
-  AppState({User? currentUser}) {
-    _currentUser = currentUser;
-  }
+  AppState({this._currentUser});
 
   List<Product> _favoriteProducts = [];
   Map<String, int> _cartQuantities = {};
   User? _currentUser;
+  int _cartItemsCount = 0;
 
   List<Product> get favoriteProducts =>
       List<Product>.unmodifiable(_favoriteProducts);
@@ -19,8 +18,7 @@ class AppState extends ChangeNotifier {
 
   User? get currentUser => _currentUser;
 
-  int get cartItemsCount =>
-      _cartQuantities.values.fold(0, (total, quantity) => total + quantity);
+  int get cartItemsCount => _cartItemsCount;
 
   bool isFavorite(Product product) =>
       _favoriteProducts.any((favorite) => favorite.id == product.id);
@@ -55,6 +53,7 @@ class AppState extends ChangeNotifier {
       ifAbsent: () => 1,
     );
     _cartQuantities = updatedQuantities;
+    _cartItemsCount++;
     notifyListeners();
   }
 
@@ -71,6 +70,7 @@ class AppState extends ChangeNotifier {
       updatedQuantities[product.id] = quantity - 1;
     }
     _cartQuantities = updatedQuantities;
+    _cartItemsCount--;
     notifyListeners();
   }
 
@@ -79,6 +79,7 @@ class AppState extends ChangeNotifier {
       return;
     }
     _cartQuantities = {};
+    _cartItemsCount = 0;
     notifyListeners();
   }
 }
